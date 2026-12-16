@@ -3,6 +3,7 @@ from django.utils import timezone
 
 from collections import defaultdict
 from decimal import Decimal
+from datetime import timedelta
 
 from subscriptions.models import Subscription
 
@@ -28,10 +29,10 @@ def index(request):
 
     # Proximas renovaciones en los proximos 30 días.
     upcoming = Subscription.objects.filter(
-        status=Subscription.status.ACTIVE,
+        status=Subscription.Status.ACTIVE,
         currency="COP",
-        next_billing_date_gte=today,
-        next_billing_date_lte=today + timezone.timedelta(days=30),
+        next_billing_date__gte=today,
+        next_billing_date__lte=today + timedelta(days=30),
     ).select_related("category").order_by("next_billing_date")
 
     # Distribución de gastos por categoria.
