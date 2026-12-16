@@ -1,5 +1,4 @@
-{% extends "base.html" %} {% load static %} {% block title %}Dashboard |
-Subscription Manager{% endblock %} {% block content %}
+{% extends "base.html" %} {% load static %} {% block title %}Dashboard | Subscription Manager{% endblock %} {% block content %}
 
 <div class="page-heading">
   <h1>Dashboard</h1>
@@ -99,8 +98,8 @@ Subscription Manager{% endblock %} {% block content %}
   </div>
 </div>
 
-{{ chart_labels|json_script:"chart-labels" }} {{
-chart_values|json_script:"chart-values" }} {% endblock %} {% block extra_js %}
+{{ chart_labels|json_script:"chart-labels" }}
+{{ chart_values|json_script:"chart-values" }} {% endblock %} {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="{% static 'js/dashboard.js' %}"></script>
 {% endblock %}
