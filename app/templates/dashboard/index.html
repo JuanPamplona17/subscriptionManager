@@ -1,0 +1,106 @@
+{% extends "base.html" %} {% load static %} {% block title %}Dashboard |
+Subscription Manager{% endblock %} {% block content %}
+
+<div class="page-heading">
+  <h1>Dashboard</h1>
+  <p>Resumen general de tus suscripciones y gastos.</p>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card">
+      <div class="d-flex justify-content-between">
+        <span class="metric-label">Suscripciones activas</span>
+        <span class="metric-icon">◷</span>
+      </div>
+      <div class="metric-value">{{ active_count }}</div>
+      <small class="text-secondary">Servicios activos</small>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card">
+      <div class="d-flex justify-content-between">
+        <span class="metric-label">Gasto mensual</span>
+        <span class="metric-icon">$</span>
+      </div>
+      <div class="metric-value money">{{ monthly_total }}</div>
+      <small class="text-secondary">COP / mes estimado</small>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card">
+      <div class="d-flex justify-content-between">
+        <span class="metric-label">Gasto anual</span>
+        <span class="metric-icon">▤</span>
+      </div>
+      <div class="metric-value money">{{ annual_total }}</div>
+      <small class="text-secondary">COP / año estimado</small>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card">
+      <div class="d-flex justify-content-between">
+        <span class="metric-label">Próximos cobros</span>
+        <span class="metric-icon">◴</span>
+      </div>
+      <div class="metric-value">{{ upcoming_count }}</div>
+      <small class="text-secondary">Próximos 30 días</small>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="content-card">
+      <h5>Gastos por categoría</h5>
+      <p class="text-secondary small">
+        Distribución del gasto mensual equivalente.
+      </p>
+
+      {% if chart_labels %}
+      <div style="height: 300px">
+        <canvas id="categoryChart"></canvas>
+      </div>
+      {% else %}
+      <p class="text-secondary py-5 text-center">
+        Todavía no hay suscripciones para mostrar.
+      </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="content-card">
+      <h5>Próximos cobros</h5>
+      <p class="text-secondary small">Renovaciones programadas.</p>
+
+      {% for subscription in upcoming|slice:":5" %}
+      <div
+        class="d-flex justify-content-between align-items-center py-3 border-bottom"
+      >
+        <div>
+          <div class="fw-semibold small">{{ subscription.name }}</div>
+          <small class="text-secondary">
+            {{ subscription.next_billing_date|date:"d/m/Y" }}
+          </small>
+        </div>
+
+        <span class="fw-semibold small money"> {{ subscription.amount }} </span>
+      </div>
+      {% empty %}
+      <p class="text-secondary py-4 text-center">
+        No hay renovaciones próximas.
+      </p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{{ chart_labels|json_script:"chart-labels" }} {{
+chart_values|json_script:"chart-values" }} {% endblock %} {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
