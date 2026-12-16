@@ -1,5 +1,4 @@
-{% extends "base.html" %} {% block title %}Suscripciones | Subscription
-Manager{% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %}Suscripciones | Subscription Manager{% endblock %} {% block content %}
 
 <div class="page-heading d-flex justify-content-between align-items-center">
   <div>
@@ -58,9 +57,11 @@ Manager{% endblock %} {% block content %}
           <td>{{ subscription.get_billing_interval_display }}</td>
 
           <td>
-            {% if subscription.next_billing_date %} {{
-            subscription.next_billing_date|date:"d/m/Y" }} {% else %} — {% endif
-            %}
+            {% if subscription.next_billing_date %}
+            {{ subscription.next_billing_date|date:"d/m/Y" }}
+            {% else %}
+              —
+            {% endif %}
           </td>
 
           <td>
