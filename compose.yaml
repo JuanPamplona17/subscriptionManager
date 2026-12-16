@@ -31,6 +31,9 @@ services:
     container_name: subscription_manager_app
     restart: unless-stopped
 
+    userns_mode: keep-id
+    user: "1000:1000"
+
     command: >
       sh -c "python3 manage.py migrate &&
              python3 manage.py runserver 0.0.0.0:8000"
@@ -42,7 +45,7 @@ services:
       - "8000:8000"
 
     volumes:
-      - ./app:/app
+      - ./app:/app:z
 
     networks:
       - subscription_manager_network
