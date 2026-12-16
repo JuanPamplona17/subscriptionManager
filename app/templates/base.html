@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{% block title %}Subscription Manager{% endblock %}</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}" />
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <script>
+    document.querySelectorAll(".money").forEach((element) => {
+      const amount = Number(element.textContent.trim());
+
+      if (!Number.isNaN(amount)) {
+        element.textContent = new Intl.NumberFormat("es-CO", {
+          style: "currency",
+          currency: "COP",
+          maximumFractionDigits: 0,
+        }).format(amount);
+      }
+    });
+  </script>
+
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-icon">S</span>
+          <span>Subscription Manager</span>
+        </div>
+
+        <div class="sidebar-label">GENERAL</div>
+
+        <nav class="nav flex-column">
+          <a
+            class="nav-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}"
+            href="{% url 'dashboard:index' %}"
+          >
+            <span>▦</span> Dashboard
+          </a>
+
+          <a
+            class="nav-link {% if request.resolver_match.app_name == 'subscriptions' %}active{% endif %}"
+            href="{% url 'subscriptions:list' %}"
+          >
+            <span>◷</span> Suscripciones
+          </a>
+
+          <a class="nav-link" href="/admin/"> <span>⚙</span> Administración </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>Entorno local</span>
+          <span class="status-dot"></span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <span class="text-secondary">Mi espacio personal</span>
+          <span class="user-avatar">P</span>
+        </header>
+
+        <div class="page-content">
+          {% if messages %} {% for message in messages %}
+          <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+            ></button>
+          </div>
+          {% endfor %} {% endif %} {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
