@@ -44,5 +44,5 @@ class SubscriptionForm(forms.ModelForm):
                 "Textarea",
             ):
                 field.widget.attrs["class"] = "form-select" if isinstance(
-                    field.widget, forms.select
+                    field.widget, forms.Select
                 ) else "form-control"
