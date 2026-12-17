@@ -195,6 +195,22 @@ body {
   font-size: 13px;
 }
 
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.detail-row span {
+  color: var(--muted);
+}
+
+.detail-row strong {
+  text-align: right;
+}
 @media (max-width: 768px) {
   .sidebar {
     position: static;
