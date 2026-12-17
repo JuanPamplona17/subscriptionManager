@@ -58,6 +58,7 @@ def subscription_detail(request, pk):
             "subscription": subscription,
             "payments": payments,
             "price_history": price_history,
+            "status_choices": Subscription.Status.choices,
         },
     )
 
