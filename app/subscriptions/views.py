@@ -40,7 +40,7 @@ def subscription_create(request):
                 request,
                 "Suscripción creada correctamente."
             )
-            return redirect("subscription:list")
+            return redirect("subscriptions:list")
     else:
         form = SubscriptionForm()
 
