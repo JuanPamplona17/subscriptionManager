@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from django.contrib.messages import get_messages
 from django.db.models import Q
 from django.views.decorators.http import require_POST
 
