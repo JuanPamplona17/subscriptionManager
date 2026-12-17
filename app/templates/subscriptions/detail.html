@@ -1,0 +1,206 @@
+{% extends "base.html" %} {% block title %}{{ subscription.name }} |
+Subscription Manager{% endblock %} {% block content %}
+
+<div
+  class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3"
+>
+  <div>
+    <h1>{{ subscription.name }}</h1>
+    <p>{{ subscription.provider|default:"Sin proveedor especificado" }}</p>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a href="{% url 'subscriptions:list' %}" class="btn btn-outline-secondary">
+      Volver
+    </a>
+
+    <a
+      href="{% url 'subscriptions:update' subscription.pk %}"
+      class="btn btn-primary"
+    >
+      Editar
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="metric-card">
+      <div class="metric-label">Precio por periodo</div>
+      <div class="metric-value money">{{ subscription.amount }}</div>
+      <small class="text-secondary">
+        {{ subscription.get_billing_interval_display }}
+      </small>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="metric-card">
+      <div class="metric-label">Equivalente mensual</div>
+      <div class="metric-value money">
+        {{ subscription.monthly_equivalent }}
+      </div>
+      <small class="text-secondary">COP estimados</small>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="metric-card">
+      <div class="metric-label">Estado</div>
+      <div class="metric-value">{{ subscription.get_status_display }}</div>
+      <small class="text-secondary">
+        Desde {{ subscription.start_date|date:"d/m/Y" }}
+      </small>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="content-card">
+      <h5>Información general</h5>
+
+      <div class="detail-row">
+        <span>Categoría</span>
+        <strong>{{ subscription.category.name }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Próximo cobro</span>
+        <strong>
+          {{ subscription.next_billing_date|date:"d/m/Y"|default:"No definido"
+          }}
+        </strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Fecha de finalización</span>
+        <strong>
+          {{ subscription.end_date|date:"d/m/Y"|default:"No definida" }}
+        </strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Moneda</span>
+        <strong>{{ subscription.currency }}</strong>
+      </div>
+
+      {% if subscription.notes %}
+      <hr />
+      <h6>Notas</h6>
+      <p class="text-secondary">{{ subscription.notes }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="content-card">
+      <h5>Administrar estado</h5>
+
+      {% for value, label in status_choices %} {% if value !=
+      subscription.status %}
+      <form
+        method="POST"
+        action="{% url 'subscriptions:change_status' subscription.pk %}"
+        class="mb-2"
+      >
+        {% csrf_token %}
+        <input type="hidden" name="status" value="{{ value }}" />
+
+        <button class="btn btn-outline-secondary w-100">
+          Cambiar a {{ label }}
+        </button>
+      </form>
+      {% endif %} {% endfor %}
+
+      <hr />
+
+      <h6 class="text-danger">Eliminar suscripción</h6>
+      <p class="small text-secondary">
+        Solo se permite eliminar suscripciones sin pagos registrados.
+      </p>
+
+      <form
+        method="POST"
+        action="{% url 'subscriptions:delete' subscription.pk %}"
+        onsubmit="
+          return confirm('¿Estás seguro de eliminar esta suscripción?');
+        "
+      >
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-outline-danger">
+          Eliminar suscripción
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="content-card">
+      <h5>Historial de precios</h5>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Precio</th>
+              <th>Fecha de vigencia</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in price_history %}
+            <tr>
+              <td class="money">{{ item.amount }}</td>
+              <td>{{ item.effective_from|date:"d/m/Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="2" class="text-secondary">
+                No hay cambios de precio registrados.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="content-card">
+      <h5>Últimos pagos</h5>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Importe</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for payment in payments %}
+            <tr>
+              <td>{{ payment.payment_date|date:"d/m/Y" }}</td>
+              <td class="money">{{ payment.amount }}</td>
+              <td>{{ payment.get_status_display }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-secondary">
+                Todavía no hay pagos registrados.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
