@@ -68,8 +68,7 @@ Subscription Manager{% endblock %} {% block content %}
       <div class="detail-row">
         <span>Próximo cobro</span>
         <strong>
-          {{ subscription.next_billing_date|date:"d/m/Y"|default:"No definido"
-          }}
+          {{ subscription.next_billing_date|date:"d/m/Y"|default:"No definido" }}
         </strong>
       </div>
 
@@ -97,8 +96,8 @@ Subscription Manager{% endblock %} {% block content %}
     <div class="content-card">
       <h5>Administrar estado</h5>
 
-      {% for value, label in status_choices %} {% if value !=
-      subscription.status %}
+      {% for value, label in status_choices %}
+      {% if value != subscription.status %}
       <form
         method="POST"
         action="{% url 'subscriptions:change_status' subscription.pk %}"
