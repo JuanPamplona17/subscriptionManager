@@ -2,8 +2,8 @@
 Manager{% endblock %} {% block content %}
 
 <div class="page-heading">
-  <h1>Nueva suscripción</h1>
-  <p>Registra un nuevo servicio para controlar sus gastos.</p>
+    <h1>{{ page_title }}</h1>
+    <p>Gestiona la información de tu suscripción.</p>
 </div>
 
 <div class="content-card">
@@ -31,7 +31,13 @@ Manager{% endblock %} {% block content %}
     </div>
 
     <div class="d-flex gap-2 mt-4">
-      <button type="submit" class="btn btn-primary">Guardar suscripción</button>
+      <button type="submit" class="btn btn-primary">
+          {% if subscription %}
+              Guardar cambios
+          {% else %}
+              Crear suscripción
+          {% endif %}
+      </button>
 
       <a
         href="{% url 'subscriptions:list' %}"
