@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1">Pagos</h1>
+      <p class="text-muted mb-0">Historial de pagos de tus suscripciones.</p>
+    </div>
+    <a href="{% url 'payments:create' %}" class="btn btn-primary">
+      Registrar pago
+    </a>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-2">
+        <div class="col-md-6">
+          <input type="search" name="q" value="{{ query }}" class="form-control"
+            placeholder="Buscar suscripción o proveedor...">
+        </div>
+        <div class="col-md-4">
+          <select name="status" class="form-select">
+            <option value="">Todos los estados</option>
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if selected_status==value %}selected{% endif %}>
+              {{ label }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-primary w-100" type="submit">
+            Filtrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Suscripción</th>
+            <th>Fecha</th>
+            <th>Periodo</th>
+            <th>Valor</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for payment in payments %}
+          <tr>
+            <td>
+              <strong>{{ payment.subscription.name }}</strong>
+            </td>
+            <td>{{ payment.payment_date|date:"d/m/Y" }}</td>
+            <td>
+              {% if payment.period_start and payment.period_end %}
+              {{ payment.period_start|date:"d/m/Y" }}
+              – {{ payment.period_end|date:"d/m/Y" }}
+              {% else %}
+              —
+              {% endif %}
+            </td>
+            <td>
+              {{ payment.amount|floatformat:2 }}
+              {{ payment.currency }}
+            </td>
+            <td>{{ payment.get_status_display }}</td>
+            <td>
+              <a href="{% url 'payments:detail' payment.pk %}" class="btn btn-sm btn-outline-primary">
+                Ver
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+              No hay pagos registrados.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
