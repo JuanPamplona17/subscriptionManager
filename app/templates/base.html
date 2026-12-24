@@ -40,6 +40,13 @@
             <span>◷</span> Suscripciones
           </a>
 
+          <a
+            class="nav-link {% if request.resolver_match.app_name == 'payments' %}active{% endif %}"
+            href="{% url 'payments:list' %}"
+            >
+            <span></span> Pagos
+          </a>
+
           <a class="nav-link" href="/admin/"> <span>⚙</span> Administración </a>
         </nav>
 
