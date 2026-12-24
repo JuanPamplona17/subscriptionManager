@@ -135,35 +135,26 @@ Subscription Manager{% endblock %} {% block content %}
     </div>
   </div>
 
-  <div class="col-12">
-    <div class="content-card">
-      <h5>Historial de precios</h5>
+  <div class="card mt-4">
+    <div class="card-header">
+      <h5 class="mb-0">Historial de precios</h5>
+    </div>
 
-      <div class="table-responsive">
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Precio</th>
-              <th>Fecha de vigencia</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {% for item in price_history %}
-            <tr>
-              <td class="money">{{ item.amount }}</td>
-              <td>{{ item.effective_from|date:"d/m/Y" }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-              <td colspan="2" class="text-secondary">
-                No hay cambios de precio registrados.
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
+    <div class="card-body">
+      {% for history in price_history %}
+        <div class="detail-row">
+          <span>{{ history.effective_from|date:"d/m/Y" }}</span>
+          <strong>
+            {{ history.amount|floatformat:2 }}
+            {{ history.currency }}
+            / {{ history.get_billing_interval_display }}
+          </strong>
+        </div>
+      {% empty %}
+        <p class="text-muted mb-0">
+          Todavía no hay cambios de precio registrados.
+        </p>
+      {% endfor %}
     </div>
   </div>
 
