@@ -104,24 +104,27 @@ class PriceHistory(models.Model):
         on_delete=models.CASCADE,
         related_name="price_history"
     )
-
     amount = models.DecimalField(
         max_digits=12,
         decimal_places=2,
         validators=[MinValueValidator(Decimal("0.01"))]
     )
-
+    currency = models.CharField(max_length=3, default="COP")
+    billing_interval = models.CharField(
+        max_length=20,
+        choices=Subscription.BillingInterval.choices,
+        default=Subscription.BillingInterval.MONTHLY
+    )
     effective_from = models.DateField()
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         verbose_name = "Historial de precio"
         verbose_name_plural = "Historial de precios"
-        ordering = ["-effective_from"]
+        ordering = ["-effective_from", "-created_at"]
 
     def __str__(self):
         return (
             f"{self.subscription.name}: "
-            f"{self.amount} desde {self.effective_from}"
+            f"{self.amount} {self.currency} desde {self.effective_from}"
         )
