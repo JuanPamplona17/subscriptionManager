@@ -1,105 +1,321 @@
-{% extends "base.html" %} {% load static %} {% block title %}Dashboard | Subscription Manager{% endblock %} {% block content %}
+{% extends "base.html" %}
+{% load static %}
 
-<div class="page-heading">
-  <h1>Dashboard</h1>
-  <p>Resumen general de tus suscripciones y gastos.</p>
+{% block title %}Dashboard | Subscription Manager{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Encabezado -->
+  <div class="mb-4">
+      <h1 class="h3 mb-1">Dashboard</h1>
+      <p class="text-muted mb-0">
+          Resumen general de tus suscripciones y gastos.
+      </p>
+  </div>
+
+  <!-- Indicadores principales -->
+  <div class="row g-3 mb-4">
+
+      <div class="col-12 col-md-6 col-xl-3">
+          <div class="card h-100">
+              <div class="card-body">
+                  <div class="text-muted small">Suscripciones activas</div>
+                  <div class="fs-3 fw-bold mt-2">
+                      {{ active_count }}
+                  </div>
+                  <div class="small text-muted">Servicios activos</div>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-3">
+          <div class="card h-100">
+              <div class="card-body">
+                  <div class="text-muted small">Gasto mensual estimado</div>
+                  <div class="fs-4 fw-bold mt-2 money">
+                      {{ monthly_estimated }}
+                  </div>
+                  <div class="small text-muted">COP / mes</div>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-3">
+          <div class="card h-100">
+              <div class="card-body">
+                  <div class="text-muted small">Gasto real del mes</div>
+                  <div class="fs-4 fw-bold text-success mt-2 money">
+                      {{ actual_spending }}
+                  </div>
+                  <div class="small text-muted">COP pagados</div>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-xl-3">
+          <div class="card h-100">
+              <div class="card-body">
+                  <div class="text-muted small">Pagos pendientes</div>
+                  <div class="fs-4 fw-bold mt-2 money">
+                      {{ pending_total }}
+                  </div>
+                  <div class="small text-muted">
+                      {{ pending_count }} pagos pendientes
+                  </div>
+              </div>
+          </div>
+      </div>
+
+  </div>
+
+  <!-- Indicadores secundarios -->
+  <div class="row g-3 mb-4">
+
+      <div class="col-12 col-md-6">
+          <div class="card h-100">
+              <div class="card-body">
+                  <div class="text-muted small">Gasto anual estimado</div>
+                  <div class="fs-4 fw-bold mt-2 money">
+                      {{ annual_estimated }}
+                  </div>
+                  <div class="small text-muted">COP / año</div>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-12 col-md-6">
+          <div class="card h-100">
+              <div class="card-body">
+                  <div class="text-muted small">Próximas renovaciones</div>
+                  <div class="fs-4 fw-bold mt-2">
+                      {{ upcoming_renewals|length }}
+                  </div>
+                  <div class="small text-muted">
+                      Durante los próximos 30 días
+                  </div>
+              </div>
+          </div>
+      </div>
+
+  </div>
+
+  <!-- Gráficos -->
+  <div class="row g-3 mb-4">
+
+      <div class="col-12 col-xl-7">
+          <div class="card h-100">
+              <div class="card-body">
+                  <h5 class="card-title">Gastos reales por mes</h5>
+                  <p class="text-muted small">
+                      Pagos confirmados durante los últimos seis meses.
+                  </p>
+
+                  <div style="height: 300px;">
+                      <canvas id="monthlyExpensesChart"></canvas>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-12 col-xl-5">
+          <div class="card h-100">
+              <div class="card-body">
+                  <h5 class="card-title">Gastos por categoría</h5>
+                  <p class="text-muted small">
+                      Distribución de los pagos realizados este mes.
+                  </p>
+
+                  {% if category_labels %}
+                      <div style="height: 300px;">
+                          <canvas id="categoryExpensesChart"></canvas>
+                      </div>
+                  {% else %}
+                      <div class="text-center text-muted py-5">
+                          Todavía no hay pagos realizados este mes.
+                      </div>
+                  {% endif %}
+              </div>
+          </div>
+      </div>
+
+  </div>
+
+  <!-- Próximas renovaciones -->
+  <div class="card mb-4">
+      <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                  <h5 class="card-title mb-1">Próximas renovaciones</h5>
+                  <p class="text-muted small mb-0">
+                      Suscripciones que se renovarán durante los próximos 30 días.
+                  </p>
+              </div>
+
+              <a href="{% url 'subscriptions:list' %}"
+                 class="btn btn-sm btn-outline-primary">
+                  Ver suscripciones
+              </a>
+          </div>
+
+          <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                  <thead>
+                      <tr>
+                          <th>Suscripción</th>
+                          <th>Categoría</th>
+                          <th>Fecha de renovación</th>
+                          <th>Valor</th>
+                      </tr>
+                  </thead>
+
+                  <tbody>
+                      {% for subscription in upcoming_renewals|slice:":5" %}
+                          <tr>
+                              <td>
+                                  <a href="{% url 'subscriptions:detail' subscription.pk %}"
+                                     class="text-decoration-none fw-medium">
+                                      {{ subscription.name }}
+                                  </a>
+                              </td>
+                              <td>{{ subscription.category.name }}</td>
+                              <td>
+                                  {{ subscription.next_billing_date|date:"d/m/Y" }}
+                              </td>
+                              <td>
+                                  <span class="money">{{ subscription.amount }}</span>
+                                  {{ subscription.currency }}
+                              </td>
+                          </tr>
+                      {% empty %}
+                          <tr>
+                              <td colspan="4" class="text-center text-muted py-4">
+                                  No hay renovaciones próximas.
+                              </td>
+                          </tr>
+                      {% endfor %}
+                  </tbody>
+              </table>
+          </div>
+      </div>
+  </div>
+
 </div>
 
-<div class="row g-3 mb-4">
-  <div class="col-md-6 col-xl-3">
-    <div class="metric-card">
-      <div class="d-flex justify-content-between">
-        <span class="metric-label">Suscripciones activas</span>
-        <span class="metric-icon">◷</span>
-      </div>
-      <div class="metric-value">{{ active_count }}</div>
-      <small class="text-secondary">Servicios activos</small>
-    </div>
-  </div>
+<!-- Datos para los gráficos -->
+{{ month_labels|json_script:"month-labels" }}
+{{ month_values|json_script:"month-values" }}
+{{ category_labels|json_script:"category-labels" }}
+{{ category_values|json_script:"category-values" }}
 
-  <div class="col-md-6 col-xl-3">
-    <div class="metric-card">
-      <div class="d-flex justify-content-between">
-        <span class="metric-label">Gasto mensual</span>
-        <span class="metric-icon">$</span>
-      </div>
-      <div class="metric-value money">{{ monthly_total }}</div>
-      <small class="text-secondary">COP / mes estimado</small>
-    </div>
-  </div>
+{% endblock %}
 
-  <div class="col-md-6 col-xl-3">
-    <div class="metric-card">
-      <div class="d-flex justify-content-between">
-        <span class="metric-label">Gasto anual</span>
-        <span class="metric-icon">▤</span>
-      </div>
-      <div class="metric-value money">{{ annual_total }}</div>
-      <small class="text-secondary">COP / año estimado</small>
-    </div>
-  </div>
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-  <div class="col-md-6 col-xl-3">
-    <div class="metric-card">
-      <div class="d-flex justify-content-between">
-        <span class="metric-label">Próximos cobros</span>
-        <span class="metric-icon">◴</span>
-      </div>
-      <div class="metric-value">{{ upcoming_count }}</div>
-      <small class="text-secondary">Próximos 30 días</small>
-    </div>
-  </div>
-</div>
+  const monthLabels = JSON.parse(
+    document.getElementById("month-labels").textContent
+  );
 
-<div class="row g-3">
-  <div class="col-lg-7">
-    <div class="content-card">
-      <h5>Gastos por categoría</h5>
-      <p class="text-secondary small">
-        Distribución del gasto mensual equivalente.
-      </p>
+  const monthValues = JSON.parse(
+    document.getElementById("month-values").textContent
+  );
 
-      {% if chart_labels %}
-      <div style="height: 300px">
-        <canvas id="categoryChart"></canvas>
-      </div>
-      {% else %}
-      <p class="text-secondary py-5 text-center">
-        Todavía no hay suscripciones para mostrar.
-      </p>
-      {% endif %}
-    </div>
-  </div>
+  const categoryLabels = JSON.parse(
+    document.getElementById("category-labels").textContent
+  );
 
-  <div class="col-lg-5">
-    <div class="content-card">
-      <h5>Próximos cobros</h5>
-      <p class="text-secondary small">Renovaciones programadas.</p>
+  const categoryValues = JSON.parse(
+    document.getElementById("category-values").textContent
+  );
 
-      {% for subscription in upcoming|slice:":5" %}
-      <div
-        class="d-flex justify-content-between align-items-center py-3 border-bottom"
-      >
-        <div>
-          <div class="fw-semibold small">{{ subscription.name }}</div>
-          <small class="text-secondary">
-            {{ subscription.next_billing_date|date:"d/m/Y" }}
-          </small>
-        </div>
+  // Gráfico de gastos mensuales
+  const monthlyCanvas = document.getElementById("monthlyExpensesChart");
 
-        <span class="fw-semibold small money"> {{ subscription.amount }} </span>
-      </div>
-      {% empty %}
-      <p class="text-secondary py-4 text-center">
-        No hay renovaciones próximas.
-      </p>
-      {% endfor %}
-    </div>
-  </div>
-</div>
+  new Chart(monthlyCanvas, {
+    type: "bar",
+    data: {
+      labels: monthLabels,
+      datasets: [{
+        label: "Gastos reales (COP)",
+        data: monthValues,
+        backgroundColor: "#64748b",
+        borderRadius: 6,
+        maxBarThickness: 45
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return "$" + context.raw.toLocaleString("es-CO") + " COP";
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: function(value) {
+              return "$" + Number(value).toLocaleString("es-CO");
+            }
+          }
+        }
+      }
+    }
+  });
 
-{{ chart_labels|json_script:"chart-labels" }}
-{{ chart_values|json_script:"chart-values" }} {% endblock %} {% block extra_js %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="{% static 'js/dashboard.js' %}"></script>
+  // Gráfico de gastos por categoría
+  const categoryCanvas = document.getElementById("categoryExpensesChart");
+
+  if (categoryCanvas && categoryLabels.length > 0) {
+    new Chart(categoryCanvas, {
+      type: "doughnut",
+      data: {
+        labels: categoryLabels,
+        datasets: [{
+          data: categoryValues,
+          backgroundColor: [
+            "#64748b",
+            "#0d9488",
+            "#6366f1",
+            "#f59e0b",
+            "#ec4899",
+            "#14b8a6",
+            "#8b5cf6",
+            "#ef4444"
+          ],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom"
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.label + ": $" +
+                  context.raw.toLocaleString("es-CO") + " COP";
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+});
+</script>
 {% endblock %}
