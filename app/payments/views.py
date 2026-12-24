@@ -8,7 +8,7 @@ from .forms import PaymentForm
 
 
 def payment_list(request):
-    payments = Payment.object.select_related(
+    payments = Payment.objects.select_related(
         "subscription"
         "subscription__category"
     )
