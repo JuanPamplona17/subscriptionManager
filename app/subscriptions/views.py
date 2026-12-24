@@ -3,11 +3,8 @@ from django.contrib import messages
 from django.db.models import Q
 from django.views.decorators.http import require_POST
 
-from .models import Subscription, PriceHistory
+from .models import Subscription
 from .forms import SubscriptionForm
-
-from django.db import transaction
-from django.utils import timezone
 
 
 def subscription_list(request):
@@ -70,26 +67,27 @@ def subscription_create(request):
         form = SubscriptionForm(request.POST)
 
         if form.is_valid():
-            with transaction.atomic():
-                subscription = form.save()
+            subscription = form.save()
 
-                PriceHistory.objects.create(
-                    subscription=subscription,
-                    amount=subscription.amount,
-                    currency=subscription.currency,
-                    billing_interval=subscription.billing_interval,
-                    effective_from=subscription.start_date,
-                )
+            messages.success(
+                request,
+                "Suscripción creada correctamente.",
+            )
 
-            messages.success(request, "Suscripción creada correctamente.")
-            return redirect("subscriptions:detail", pk=subscription.pk)
+            return redirect(
+                "subscriptions:detail",
+                pk=subscription.pk,
+            )
     else:
         form = SubscriptionForm()
 
     return render(
         request,
         "subscriptions/form.html",
-        {"form": form, "page_title": "Nueva suscripción"},
+        {
+            "form": form,
+            "page_title": "Nueva suscripción",
+        },
     )
 
 
