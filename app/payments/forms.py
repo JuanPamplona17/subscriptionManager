@@ -27,7 +27,7 @@ class PaymentForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs["class"] = (
                 "form-select"
-                if isinstance(field.widget, forms.select)
+                if isinstance(field.widget, forms.Select)
                 else "form-control"
             )
 
