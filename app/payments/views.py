@@ -9,8 +9,8 @@ from .forms import PaymentForm
 
 def payment_list(request):
     payments = Payment.objects.select_related(
-        "subscription"
-        "subscription__category"
+        "subscription",
+        "subscription__category",
     )
 
     query = request.GET.get("q", "").strip()
