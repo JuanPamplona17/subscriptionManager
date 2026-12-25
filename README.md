@@ -45,7 +45,7 @@ subscription-manager/
 
 - **Podman** (con `podman compose`) o **Docker** (con `docker compose`).
 
-> **Nota para usuarios de Docker:** [compose.yaml](compose.yaml) incluye `userns_mode: keep-id` y la etiqueta `:z` en el volumen (pensados para Podman sin privilegios y SELinux). Si utilizas Docker y da error con `userns_mode`, elimina o comenta esa línea.
+> **Nota para usuarios de Docker:** compose.yaml incluye `userns_mode: keep-id` y la etiqueta `:z` en el volumen (pensados para Podman sin privilegios y SELinux). Si utilizas Docker y da error con `userns_mode`, elimina o comenta esa línea.
 
 ### 1. Configurar variables de entorno
 
@@ -89,10 +89,10 @@ Al iniciar, el contenedor `web` espera a que PostgreSQL esté listo, ejecuta aut
 
 La aplicación quedará disponible en:
 
-- Dashboard: <http://127.0.0.1:8000/>
-- Suscripciones: <http://127.0.0.1:8000/subscriptions/>
-- Pagos: <http://127.0.0.1:8000/payments/>
-- Admin: <http://127.0.0.1:8000/admin/>
+- Dashboard: http://127.0.0.1:8000/
+- Suscripciones: http://127.0.0.1:8000/subscriptions/
+- Pagos: http://127.0.0.1:8000/payments/
+- Admin: http://127.0.0.1:8000/admin/
 
 ### 3. Crear un superusuario (opcional)
 
