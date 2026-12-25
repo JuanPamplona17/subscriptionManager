@@ -13,6 +13,12 @@ from payments.models import Payment
 
 def dashboard(request):
     today = timezone.localdate()
+    month_names = [
+        "",
+        "Enero", "Febrero", "Marzo", "Abril",
+        "Mayo", "Junio", "Julio", "Agosto",
+        "Septiembre", "Octubre", "Noviembre", "Diciembre",
+    ]
     next_30_days = today + timedelta(days=30)
 
     # Parámetros del filtro
@@ -51,7 +57,7 @@ def dashboard(request):
         period_start = date(selected_year, selected_month, 1)
         last_day = calendar.monthrange(selected_year, selected_month)[1]
         period_end = date(selected_year, selected_month, last_day)
-        period_label = f"{calendar.month_name[selected_month]} {selected_year}"
+        period_label = f"{month_names[selected_month]} {selected_year}"
 
     elif selected_period == "quarter":
         first_month = (selected_quarter - 1) * 3 + 1
@@ -149,7 +155,7 @@ def dashboard(request):
     )
 
     monthly_totals = {
-        item["month"].date(): item["total"]
+        item["month"]: item["total"]
         for item in monthly_payments
     }
 
@@ -200,7 +206,7 @@ def dashboard(request):
         "period_label": period_label,
         "years": range(max(2000, today.year - 5), today.year + 2),
         "months": [
-            (number, calendar.month_name[number])
+            (number, month_names[number])
             for number in range(1, 13)
         ],
         "quarters": [
