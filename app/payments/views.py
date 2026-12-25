@@ -15,23 +15,19 @@ from django.utils.dateparse import parse_date
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 
-    if query:
-        payments = payments.filter(
-            Q(subscription__name__icontains=query)
-            | Q(subscription__provider__icontains=query)
-            | Q(notes__icontains=query)
-        )
 
-    if status in Payment.Status.values:
-        payments = payments.filter(status=status)
+def payment_list(request):
+    payments = get_filtered_payments(request)
 
     return render(
         request,
         "payments/list.html",
         {
             "payments": payments,
-            "query": query,
-            "selected_status": status,
+            "query": request.GET.get("q", "").strip(),
+            "selected_status": request.GET.get("status", "").strip(),
+            "date_from": request.GET.get("date_from", ""),
+            "date_to": request.GET.get("date_to", ""),
             "status_choices": Payment.Status.choices,
         },
     )
