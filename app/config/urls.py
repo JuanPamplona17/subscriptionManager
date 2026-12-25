@@ -16,10 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from dashboard.views import dashboard, export_financial_report
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include("dashboard.urls")),
     path('subscriptions/', include("subscriptions.urls")),
     path('payments/', include("payments.urls")),
+    path(
+        "reports/financial/excel/",
+        export_financial_report,
+        name="financial_report",
+    ),
 ]
