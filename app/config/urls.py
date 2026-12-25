@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from dashboard.views import dashboard, export_financial_report
+from payments.views import export_financial_report
 
 urlpatterns = [
     path('admin/', admin.site.urls),
