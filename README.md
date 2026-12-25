@@ -2,7 +2,7 @@
 
 ![dashboard subscription manager](./dashboard.png)
 
-Aplicación web para gestionar suscripciones y pagos recurrentes, desarrollada con **Django 5.2** y **PostgreSQL 17**. Permite llevar el control de gastos en `COP`, visualizar próximas renovaciones y analizar el histórico de pagos por periodo y categoría.
+Aplicación web para gestionar suscripciones y pagos recurrentes, desarrollada con **Django 6.1** y **PostgreSQL 19**. Permite llevar el control de gastos en `COP`, visualizar próximas renovaciones y analizar el histórico de pagos por periodo y categoría.
 
 ## Funcionalidades principales
 
@@ -13,10 +13,10 @@ Aplicación web para gestionar suscripciones y pagos recurrentes, desarrollada c
 
 ## Tecnologías
 
-- Python 3.13 / Django 5.2
-- PostgreSQL 17
-- `psycopg` 3
-- `python-dotenv`
+- Python 3.15 / Django 6.1
+- PostgreSQL 19
+- psycopg 3
+- python-dotenv
 - Podman / Docker Compose
 
 ## Estructura del proyecto
