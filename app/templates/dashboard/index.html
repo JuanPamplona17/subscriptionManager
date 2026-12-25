@@ -14,6 +14,78 @@
       </p>
   </div>
 
+  <!-- Filtros del dashboard -->
+  <div class="card mb-4">
+      <div class="card-body">
+          <form method="get" class="row g-3 align-items-end">
+
+              <div class="col-md-3">
+                  <label class="form-label">Periodo</label>
+                  <select name="period" class="form-select">
+                      <option value="month"
+                          {% if selected_period == "month" %}selected{% endif %}>
+                          Mensual
+                      </option>
+                      <option value="quarter"
+                          {% if selected_period == "quarter" %}selected{% endif %}>
+                          Trimestral
+                      </option>
+                      <option value="year"
+                          {% if selected_period == "year" %}selected{% endif %}>
+                          Anual
+                      </option>
+                  </select>
+              </div>
+
+              <div class="col-md-3">
+                  <label class="form-label">Año</label>
+                  <select name="year" class="form-select">
+                      {% for year in years %}
+                          <option value="{{ year }}"
+                              {% if selected_year == year %}selected{% endif %}>
+                              {{ year }}
+                          </option>
+                      {% endfor %}
+                  </select>
+              </div>
+
+              <div class="col-md-3">
+                  <label class="form-label">Mes</label>
+                  <select name="month" class="form-select">
+                      {% for number, name in months %}
+                          <option value="{{ number }}"
+                              {% if selected_month == number %}selected{% endif %}>
+                              {{ name }}
+                          </option>
+                      {% endfor %}
+                  </select>
+              </div>
+
+              <div class="col-md-3">
+                  <label class="form-label">Trimestre</label>
+                  <select name="quarter" class="form-select">
+                      {% for number, name in quarters %}
+                          <option value="{{ number }}"
+                              {% if selected_quarter == number %}selected{% endif %}>
+                              {{ name }}
+                          </option>
+                      {% endfor %}
+                  </select>
+              </div>
+
+              <div class="col-12 d-flex justify-content-between align-items-center">
+                  <span class="small text-muted">
+                      Consultando: {{ period_label }}
+                  </span>
+                  <button type="submit" class="btn btn-primary">
+                      Aplicar filtros
+                  </button>
+              </div>
+
+          </form>
+      </div>
+  </div>
+
   <!-- Indicadores principales -->
   <div class="row g-3 mb-4">
 
