@@ -76,13 +76,13 @@ POSTGRES_PORT=5432
 Con Podman:
 
 ```bash
-podman compose up --build
+podman compose up -d --build
 ```
 
 O con Docker:
 
 ```bash
-docker compose up --build
+docker compose up -d --build
 ```
 
 Al iniciar, el contenedor `web` espera a que PostgreSQL esté listo, ejecuta automáticamente `python3 manage.py migrate` y arranca el servidor de desarrollo.
