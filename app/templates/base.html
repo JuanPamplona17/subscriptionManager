@@ -116,6 +116,26 @@
         }
       });
     </script>
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+
+      function syncThemeButton(theme) {
+        themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        themeToggle.title =
+          theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+      }
+
+      syncThemeButton(document.documentElement.getAttribute("data-bs-theme"));
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-bs-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-bs-theme", next);
+        localStorage.setItem("theme", next);
+        syncThemeButton(next);
+        window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+      });
+    </script>
     {% block extra_js %}{% endblock %}
   </body>
 </html>
