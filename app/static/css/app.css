@@ -15,9 +15,10 @@
   --text: #f1f5f9;
   --muted: #94a3b8;
   --primary: #818cf8;
-  --primary-soft: #rgba(99, 91, 219, 0.22);
+  --primary-soft: rgba(99, 91, 219, 0.22);
   --border: #334156;
 
+  --bs-body-bg: var(--background);
   --bs-body-color: var(--text);
   --bs-secondary-color: var(--muted);
   --bs-border-color: var(--border);
@@ -160,6 +161,11 @@ body {
 .page-heading p {
   color: var(--muted);
   font-size: 14px;
+}
+
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--border);
 }
 
 .metric-card,
