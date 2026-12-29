@@ -23,6 +23,7 @@ urlpatterns = [
     path('', include("dashboard.urls")),
     path('subscriptions/', include("subscriptions.urls")),
     path('payments/', include("payments.urls")),
+    path('categories/', include("categories.urls")),
     path(
         "reports/financial/excel/",
         export_financial_report,
