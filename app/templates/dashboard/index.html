@@ -310,10 +310,21 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("category-values").textContent
   );
 
+  function getChartColors() {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      text: styles.getPropertyValue("--muted").trim(),
+      grid: styles.getPropertyValue("--border").trim(),
+      surface: styles.getPropertyValue("--surface").trim(),
+    };
+  }
+
+  const colors = getChartColors();
+
   // Gráfico de gastos mensuales
   const monthlyCanvas = document.getElementById("monthlyExpensesChart");
 
-  new Chart(monthlyCanvas, {
+  const monthlyChart = new Chart(monthlyCanvas, {
     type: "bar",
     data: {
       labels: monthLabels,
@@ -341,12 +352,24 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       },
       scales: {
+        x: {
+          ticks: {
+            color: colors.text
+          },
+          grid: {
+            color: colors.grid
+          }
+        },
         y: {
           beginAtZero: true,
           ticks: {
+            color: colors.text,
             callback: function(value) {
               return "$" + Number(value).toLocaleString("es-CO");
             }
+          },
+          grid: {
+            color: colors.grid
           }
         }
       }
@@ -355,9 +378,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Gráfico de gastos por categoría
   const categoryCanvas = document.getElementById("categoryExpensesChart");
+  let categoryChart = null;
 
   if (categoryCanvas && categoryLabels.length > 0) {
-    new Chart(categoryCanvas, {
+    categoryChart = new Chart(categoryCanvas, {
       type: "doughnut",
       data: {
         labels: categoryLabels,
@@ -373,6 +397,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "#8b5cf6",
             "#ef4444"
           ],
+          borderColor: colors.surface,
           borderWidth: 2
         }]
       },
@@ -381,7 +406,10 @@ document.addEventListener("DOMContentLoaded", function () {
         maintainAspectRatio: false,
         plugins: {
           legend: {
-            position: "bottom"
+            position: "bottom",
+            labels: {
+              color: colors.text
+            }
           },
           tooltip: {
             callbacks: {
@@ -395,6 +423,22 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  window.addEventListener("themechange", function () {
+    const c = getChartColors();
+
+    monthlyChart.options.scales.x.ticks.color = c.text;
+    monthlyChart.options.scales.x.grid.color = c.grid;
+    monthlyChart.options.scales.y.ticks.color = c.text;
+    monthlyChart.options.scales.y.grid.color = c.grid;
+    monthlyChart.update();
+
+    if (categoryChart) {
+      categoryChart.data.datasets[0].borderColor = c.surface;
+      categoryChart.options.plugins.legend.labels.color = c.text;
+      categoryChart.update();
+    }
+  });
 
 });
 </script>

@@ -5,7 +5,24 @@
   --text: #1e293b;
   --muted: #64748b;
   --primary: #635bdb;
+  --primary-soft: #f0efff;
   --border: #e8edf3;
+}
+
+[data-bs-theme="dark"] {
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #818cf8;
+  --primary-soft: rgba(99, 91, 219, 0.22);
+  --border: #334156;
+
+  --bs-body-bg: var(--background);
+  --bs-body-color: var(--text);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--border);
+  --bs-tertiary-bg: #162032;
 }
 
 * {
@@ -31,7 +48,7 @@ body {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar-width);
-  background: #ffffff;
+  background: var(--surface);
   border-right: 1px solid var(--border);
   padding: 25px 18px;
   display: flex;
@@ -62,7 +79,7 @@ body {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #94a3b8;
+  color: var(--muted);
   margin: 0 12px 12px;
 }
 
@@ -80,7 +97,7 @@ body {
 
 .sidebar .nav-link:hover,
 .sidebar .nav-link.active {
-  background: #f0efff;
+  background: var(--primary-soft);
   color: var(--primary);
 }
 
@@ -107,7 +124,7 @@ body {
 .topbar {
   height: 72px;
   padding: 0 35px;
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: flex-end;
@@ -116,7 +133,7 @@ body {
 }
 
 .user-avatar {
-  background: #edeaff;
+  background: var(--primary-soft);
   color: var(--primary);
   width: 36px;
   height: 36px;
@@ -146,6 +163,11 @@ body {
   font-size: 14px;
 }
 
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--border);
+}
+
 .metric-card,
 .content-card {
   background: var(--surface);
@@ -172,7 +194,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: #f0efff;
+  background: var(--primary-soft);
   color: var(--primary);
 }
 
@@ -183,6 +205,7 @@ body {
 
 .table {
   vertical-align: middle;
+  --bs-table-bg: transparent;
 }
 
 .table th {
@@ -211,6 +234,7 @@ body {
 .detail-row strong {
   text-align: right;
 }
+
 @media (max-width: 768px) {
   .sidebar {
     position: static;
