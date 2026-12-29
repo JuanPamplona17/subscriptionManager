@@ -9,7 +9,7 @@ Aplicación web para gestionar suscripciones y pagos recurrentes, desarrollada c
 - **Dashboard (`/`)**: resumen de suscripciones activas, gasto mensual y anual estimado, gasto real filtrado por mes, trimestre o año, pagos pendientes, próximas renovaciones (30 días), gastos de los últimos 6 meses y desglose por categoría.
 - **Suscripciones (`/subscriptions/`)**: creación, edición, eliminación, cambio de estado (activa, prueba gratuita, pausada, cancelada), frecuencias de facturación (semanal, mensual, trimestral, semestral, anual) e historial de precios.
 - **Pagos (`/payments/`)**: registro y gestión de pagos asociados a cada suscripción (pagado, pendiente o fallido).
-- **Categorías (`/admin/`)**: administración de categorías desde el panel de Django Admin.
+- **Categorías (`/categories/`)**: administración de categorías.
 
 ## Tecnologías
 
@@ -92,6 +92,7 @@ La aplicación quedará disponible en:
 - Dashboard: http://127.0.0.1:8000/
 - Suscripciones: http://127.0.0.1:8000/subscriptions/
 - Pagos: http://127.0.0.1:8000/payments/
+- Pagos: http://127.0.0.1:8000/categories/
 - Admin: http://127.0.0.1:8000/admin/
 
 ### 3. Crear un superusuario (opcional)
@@ -99,7 +100,7 @@ La aplicación quedará disponible en:
 Para acceder a `/admin/` y gestionar categorías, ejecuta en otra terminal:
 
 ```bash
-podman compose exec web python3 manage.py createsuperuser
+podman compose exec web python manage.py createsuperuser
 ```
 
 *(Con Docker, reemplaza `podman` por `docker`.)*
