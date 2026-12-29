@@ -17,57 +17,71 @@ class Subscription(models.Model):
         PAUSED = "paused", "Pausada"
         CANCELED = "canceled", "Cancelada"
 
-    name = models.CharField(max_length=150)
+    name = models.CharField(max_length=150, verbose_name="Nombre")
 
     provider = models.CharField(
         max_length=150,
-        blank=True
+        blank=True,
+        verbose_name="Proveedor",
     )
 
     category = models.ForeignKey(
         "categories.Category",
         on_delete=models.PROTECT,
-        related_name="subscriptions"
+        related_name="subscriptions",
+        verbose_name="Categoría",
     )
 
     amount = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        validators=[MinValueValidator(Decimal("0.01"))]
+        validators=[MinValueValidator(Decimal("0.01"))],
+        verbose_name="Valor",
     )
 
     currency = models.CharField(
         max_length=3,
-        default="COP"
+        default="COP",
+        verbose_name="Moneda",
     )
 
     billing_interval = models.CharField(
         max_length=20,
         choices=BillingInterval.choices,
-        default=BillingInterval.MONTHLY
+        default=BillingInterval.MONTHLY,
+        verbose_name="Frecuencia de cobro",
     )
 
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
-        default=Status.ACTIVE
+        default=Status.ACTIVE,
+        verbose_name="Estado",
     )
 
-    start_date = models.DateField()
+    start_date = models.DateField(verbose_name="Fecha de inicio")
     next_billing_date = models.DateField(
         null=True,
-        blank=True
+        blank=True,
+        verbose_name="Próximo cobro",
     )
 
     end_date = models.DateField(
         null=True,
-        blank=True
+        blank=True,
+        verbose_name="Fecha de finalización",
     )
 
-    notes = models.TextField(blank=True)
+    notes = models.TextField(blank=True, verbose_name="Notas")
 
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Fecha de creación",
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True,
+        verbose_name="Última actualización",
+    )
 
     class Meta:
         verbose_name = "Suscripción"
@@ -102,21 +116,31 @@ class PriceHistory(models.Model):
     subscription = models.ForeignKey(
         Subscription,
         on_delete=models.CASCADE,
-        related_name="price_history"
+        related_name="price_history",
+        verbose_name="Suscripción",
     )
     amount = models.DecimalField(
         max_digits=12,
         decimal_places=2,
-        validators=[MinValueValidator(Decimal("0.01"))]
+        validators=[MinValueValidator(Decimal("0.01"))],
+        verbose_name="Valor",
     )
-    currency = models.CharField(max_length=3, default="COP")
+    currency = models.CharField(
+        max_length=3,
+        default="COP",
+        verbose_name="Moneda",
+    )
     billing_interval = models.CharField(
         max_length=20,
         choices=Subscription.BillingInterval.choices,
-        default=Subscription.BillingInterval.MONTHLY
+        default=Subscription.BillingInterval.MONTHLY,
+        verbose_name="Frecuencia de cobro",
     )
-    effective_from = models.DateField()
-    created_at = models.DateTimeField(auto_now_add=True)
+    effective_from = models.DateField(verbose_name="Fecha efectiva")
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="Fecha de creación",
+    )
 
     class Meta:
         verbose_name = "Historial de precio"

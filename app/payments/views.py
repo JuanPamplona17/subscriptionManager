@@ -264,6 +264,12 @@ def export_payments_excel(request):
 
 def export_financial_report(request):
     today = timezone.localdate()
+    month_names = [
+        "",
+        "Enero", "Febrero", "Marzo", "Abril",
+        "Mayo", "Junio", "Julio", "Agosto",
+        "Septiembre", "Octubre", "Noviembre", "Diciembre",
+    ]
 
     # Leer y validar los filtros
     period = request.GET.get("period", "month")
@@ -299,7 +305,7 @@ def export_financial_report(request):
             month,
             calendar.monthrange(year, month)[1],
         )
-        period_name = f"{calendar.month_name[month]} {year}"
+        period_name = f"{month_names[month]} {year}"
 
     elif period == "quarter":
         first_month = (quarter - 1) * 3 + 1
@@ -432,7 +438,7 @@ def export_financial_report(request):
 
     for month_number in range(1, 13):
         monthly_sheet.append([
-            calendar.month_name[month_number],
+            month_names[month_number],
             monthly_totals.get(month_number, Decimal("0.00")),
         ])
 

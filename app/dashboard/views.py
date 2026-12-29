@@ -159,8 +159,15 @@ def dashboard(request):
         for item in monthly_payments
     }
 
+    month_short_names = [
+        "",
+        "Ene", "Feb", "Mar", "Abr",
+        "May", "Jun", "Jul", "Ago",
+        "Sep", "Oct", "Nov", "Dic",
+    ]
+
     month_labels = [
-        month.strftime("%b %Y")
+        f"{month_short_names[month.month]} {month.year}"
         for month in month_starts
     ]
 
