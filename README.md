@@ -85,7 +85,7 @@ O con Docker:
 docker compose up -d --build
 ```
 
-Al iniciar, el contenedor `web` espera a que PostgreSQL esté listo, ejecuta automáticamente `python3 manage.py migrate` y arranca el servidor de desarrollo.
+Al iniciar, el contenedor `web` espera a que PostgreSQL esté listo, ejecuta automáticamente `python manage.py migrate` y arranca el servidor de desarrollo.
 
 La aplicación quedará disponible en:
 
