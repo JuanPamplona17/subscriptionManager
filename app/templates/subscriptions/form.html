@@ -1,52 +1,39 @@
 {% extends "base.html" %} {% block title %}Nueva suscripción | Subscription
 Manager{% endblock %} {% block content %}
-
 <div class="page-heading">
-    <h1>{{ page_title }}</h1>
-    <p>Gestiona la información de tu suscripción.</p>
+  <h1>{{ page_title }}</h1>
+  <p>Gestiona la información de tu suscripción.</p>
 </div>
-
 <div class="content-card">
-  <form method="POST">
-    {% csrf_token %} {% if form.non_field_errors %}
-    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors }}</div>
     {% endif %}
-
     <div class="row g-3">
       {% for field in form %}
-      <div
-        class="{% if field.name == 'notes' %}col-12{% else %}col-md-6{% endif %}"
-      >
-        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">
-          {{ field.label }}
-        </label>
-
-        {{ field }} {% if field.help_text %}
-        <div class="form-text">{{ field.help_text }}</div>
-        {% endif %} {% for error in field.errors %}
-        <div class="text-danger small">{{ error }}</div>
-        {% endfor %}
-      </div>
+        <div class="{% if field.name == 'notes' %}col-12{% else %}col-md-6{% endif %}">
+          <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }} {% if field.help_text %}
+          <div class="form-text">{{ field.help_text }}</div>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
       {% endfor %}
     </div>
-
     <div class="d-flex gap-2 mt-4">
       <button type="submit" class="btn btn-primary">
-          {% if subscription %}
-              Guardar cambios
-          {% else %}
-              Crear suscripción
-          {% endif %}
+        {% if subscription %}
+          Guardar cambios
+        {% else %}
+          Crear suscripción
+        {% endif %}
       </button>
-
-      <a
-        href="{% url 'subscriptions:list' %}"
-        class="btn btn-outline-secondary"
-      >
-        Cancelar
-      </a>
+      <a href="{% url 'subscriptions:list' %}"
+         class="btn btn-outline-secondary">Cancelar</a>
     </div>
   </form>
 </div>
-
 {% endblock %}
